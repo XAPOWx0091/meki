@@ -1,0 +1,16 @@
+name = "otp"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+keep_vars = true
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "USERS"
+id = "0935f993d8154511b9c586f1286bd55c"
+
+[observability]
+enabled = true

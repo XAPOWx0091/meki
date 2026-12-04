@@ -1,4 +1,4 @@
-const ALLOWED_ORIGINS = ['https://market-otp.my.id', 'https://market-otp.anakjbstore54.worker.dev', 'http://localhost:3071'];
+const ALLOWED_ORIGINS = ['https://warungotp.biz.id', 'https://market-otp.anakjbstore54.worker.dev', 'http://localhost:3071'];
 
 function getCorsHeaders(origin) {
   const allowOrigin = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];

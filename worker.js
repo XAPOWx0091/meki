@@ -85,7 +85,7 @@ const tgOn = (env, name) => { const v = String(env[name] == null ? '' : env[name
 async function tgSend(env, chatId, text) {
   if (!env.TELEGRAM_BOT_TOKEN || !chatId) { console.error('[telegram] dilewati: ' + (!env.TELEGRAM_BOT_TOKEN ? 'TELEGRAM_BOT_TOKEN' : 'chat id (TELEGRAM_CHANNEL_ID / OWNER_TELEGRAM_ID)') + ' belum diisi di Variables Worker.'); return; }
   const body = { chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true };
-  const siteUrl = String(env.WEBSITE_URL || 'https://market-otp.my.id').trim();
+  const siteUrl = String(env.WEBSITE_URL || 'https://warungotp.biz.id').trim();
   body.reply_markup = { inline_keyboard: [[{ text: '🌐 BUKA WEBSITE WARUNG OTP', url: siteUrl }]] };
   try {
     const r = await fetch('https://api.telegram.org/bot' + env.TELEGRAM_BOT_TOKEN + '/sendMessage', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });

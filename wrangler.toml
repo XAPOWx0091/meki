@@ -1,4 +1,4 @@
-name = "otp"
+name = "meki"
 main = "worker.js"
 compatibility_date = "2026-11-28"
 keep_vars = true
@@ -10,7 +10,7 @@ run_worker_first = ["/api/*"]
 
 [[kv_namespaces]]
 binding = "USERS"
-id = "0935f993d8154511b9c586f1286bd55c"
+id = "494df5ac6de24bd7b57b7a9a2bf6e5af"
 
 [observability]
 enabled = true

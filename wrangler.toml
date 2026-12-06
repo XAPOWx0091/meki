@@ -16,7 +16,7 @@ id = "494df5ac6de24bd7b57b7a9a2bf6e5af"
 [[d1_databases]]
 binding = "DB"
 database_name = "warungotp"
-database_id = "ISI_DATABASE_ID_D1"
+database_id = "8fe5eda5-55e2-4580-af02-ce2f9887e8e4"
 
 [observability]
 enabled = true

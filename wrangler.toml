@@ -10,8 +10,7 @@ run_worker_first = ["/api/*"]
 
 [[kv_namespaces]]
 binding = "USERS"
-id = "0935f993d8154511b9c586f1286bd55c"
-
+id = "494df5ac6de24bd7b57b7a9a2bf6e5af"
 # D1 = penyimpanan permanen user, password(hash), saldo, order.
 # Ganti ISI_DATABASE_ID_D1 dengan Database ID dari dashboard Cloudflare (Storage & Databases > D1).
 [[d1_databases]]

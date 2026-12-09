@@ -94,8 +94,8 @@
   <div class="panel order-form deposit-form-card" id="depForm">
     <div class="deposit-section-title"><span class="deposit-step">1</span><div><h3>Tentukan nominal deposit</h3><small>Pilih nominal atau masukkan jumlah sendiri.</small></div></div>
     <label for="depAmount">Nominal deposit</label>
-    <div class="deposit-input-wrap"><span>Rp</span><input id="depAmount" type="number" min="1500" inputmode="numeric" placeholder="Minimal 1.500"></div>
-    <div class="amount-presets"><button type="button" onclick="setAmt(1500)">Rp1.500</button><button type="button" onclick="setAmt(5000)">Rp5.000</button><button type="button" onclick="setAmt(10000)">Rp10.000</button><button type="button" onclick="setAmt(50000)">Rp50.000</button></div>
+    <div class="deposit-input-wrap"><span>Rp</span><input id="depAmount" type="number" min="1000" inputmode="numeric" placeholder="Minimal 1.000"></div>
+    <div class="amount-presets"><button type="button" onclick="setAmt(1500)">Rp1.000</button><button type="button" onclick="setAmt(5000)">Rp5.000</button><button type="button" onclick="setAmt(10000)">Rp10.000</button><button type="button" onclick="setAmt(50000)">Rp50.000</button></div>
     <div class="deposit-method-row"><div class="deposit-qris-mark">▦</div><div><b>QRIS</b><small>Bisa dibayar melalui aplikasi yang mendukung QRIS.</small></div><span class="deposit-method-check">✓</span></div>
     <div class="deposit-min-note">Minimal deposit <b>Rp1.000</b></div>
     <button class="btn primary full deposit-submit" id="depBtn" onclick="createDeposit()">Lanjutkan Pembayaran <span>→</span></button>

@@ -424,7 +424,7 @@ let depCountdownTimer = null;
 function setAmt(n) { document.getElementById('depAmount').value = n; }
 async function createDeposit() {
   const amount = parseInt(document.getElementById('depAmount').value, 10);
-  if (!amount || amount < 1500) { toast('Minimal deposit Rp1.500.'); return; }
+  if (!amount || amount < 1000) { toast('Minimal deposit Rp1.000.'); return; }
   const btn = document.getElementById('depBtn');
   btn.disabled = true; btn.textContent = 'Membuat tagihan…';
   try {

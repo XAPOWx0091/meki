@@ -97,12 +97,12 @@
     <div class="deposit-input-wrap"><span>Rp</span><input id="depAmount" type="number" min="1500" inputmode="numeric" placeholder="Minimal 1.500"></div>
     <div class="amount-presets"><button type="button" onclick="setAmt(1500)">Rp1.500</button><button type="button" onclick="setAmt(5000)">Rp5.000</button><button type="button" onclick="setAmt(10000)">Rp10.000</button><button type="button" onclick="setAmt(50000)">Rp50.000</button></div>
     <div class="deposit-method-row"><div class="deposit-qris-mark">▦</div><div><b>QRIS</b><small>Bisa dibayar melalui aplikasi yang mendukung QRIS.</small></div><span class="deposit-method-check">✓</span></div>
-    <div class="deposit-min-note">Minimal deposit <b>Rp1.500</b></div>
+    <div class="deposit-min-note">Minimal deposit <b>Rp1.000</b></div>
     <button class="btn primary full deposit-submit" id="depBtn" onclick="createDeposit()">Lanjutkan Pembayaran <span>→</span></button>
   </div>
   <div class="deposit-payment hidden" id="depQr">
     <div class="deposit-alert"><span class="deposit-alert-icon">!</span><div><b>Menunggu pembayaran</b><small>Scan kode QRIS dan selesaikan pembayaran sebelum waktu habis.</small></div></div>
-    <div class="deposit-count-wrap"><div class="deposit-count" id="depCountdown">18:00</div><small>SISA WAKTU PEMBAYARAN</small></div>
+    <div class="deposit-count-wrap"><div class="deposit-count" id="depCountdown">17:59</div><small>SISA WAKTU PEMBAYARAN</small></div>
     <p class="deposit-expiry-note" id="depExpiryNote">Selesaikan pembayaran maksimal dalam 18 menit. Deposit akan kedaluwarsa otomatis setelah waktu habis.</p>
     <section class="deposit-qr-card"><h3>Scan QRIS</h3><small id="depInfo">Detail pembayaran</small><div class="qr-box"><img id="depQrImg" alt="QRIS pembayaran" class="hidden"><div id="depQrFallback" class="provider-hint hidden"></div></div><button class="btn outline sm" id="depDownloadBtn" onclick="downloadDepositQr()">↓ &nbsp; Simpan QRIS</button></section>
     <section class="deposit-summary"><div><span>Total pembayaran</span><b id="depTotal">-</b></div><div><span>Biaya admin</span><b id="depFee">-</b></div><div><span>Saldo diterima</span><b id="depReceived">-</b></div></section>

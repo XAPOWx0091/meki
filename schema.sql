@@ -1,5 +1,0 @@
-CREATE TABLE IF NOT EXISTS kv (
-  key   TEXT PRIMARY KEY,
-  value TEXT,
-  exp   INTEGER
-);

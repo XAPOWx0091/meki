@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="14" fill="#eaf3ff"/>
-<text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" font-size="43">🕊️</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#0B1B4A"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><g transform="translate(0,26)"><path d="M116 92 H186 L166 180 A45 38 0 0 1 76 180 Z" fill="#fff"/><path d="M186 92 H256 L256 180 A45 38 0 0 1 166 180 Z" fill="#93C5FD"/><path d="M256 92 H326 L346 180 A45 38 0 0 1 256 180 Z" fill="#fff"/><path d="M326 92 H396 L436 180 A45 38 0 0 1 346 180 Z" fill="#93C5FD"/><rect x="104" y="76" width="304" height="26" rx="13" fill="#172554" fill-opacity=".45"/><path d="M122 270 L188 418 L256 320 L324 418 L390 270" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><circle cx="396" cy="262" r="34" fill="#22C55E" stroke="#0F2A7A" stroke-width="12"/></g></svg>

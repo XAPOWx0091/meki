@@ -1,0 +1,23 @@
+name = "otp"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+keep_vars = true
+
+[assets]
+directory = "./"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "USERS"
+id = "0935f993d8154511b9c586f1286bd55c"
+
+# D1 = penyimpanan permanen user, password(hash), saldo, order.
+# Ganti ISI_DATABASE_ID_D1 dengan Database ID dari dashboard Cloudflare (Storage & Databases > D1).
+[[d1_databases]]
+binding = "DB"
+database_name = "warungotp"
+database_id = "ISI_DATABASE_ID_D1"
+
+[observability]
+enabled = true

@@ -1,0 +1,22 @@
+MARKET-OTP UPDATE
+=================
+
+Perubahan:
+1. Favicon diganti dengan logo ayam MARKET-OTP yang diberikan.
+2. Meta Google Search Console verification ditambahkan ke index.html.
+3. Telegram channel menerima notifikasi saat deposit QRIS baru dibuat dengan status MENUNGGU PEMBAYARAN.
+4. Notifikasi deposit BERHASIL yang sudah ada tetap berjalan setelah pembayaran terverifikasi.
+5. Telegram response JSON sekarang diperiksa agar kegagalan API tercatat di Worker logs.
+
+Deploy:
+- Upload seluruh isi folder WarungOTP_FINAL ke repository GitHub (jangan hanya upload file yang berubah).
+- Pastikan deploy Worker memakai worker.js dan wrangler.toml yang ada di root project.
+- Variables Worker yang diperlukan tetap: TELEGRAM_BOT_TOKEN, TELEGRAM_CHANNEL_ID, ASCNOTP_API_KEY, JWT_SECRET, serta variables lain yang sudah dipakai project.
+- ENABLE_DEPOSIT_PENDING_NOTIFY opsional; default aktif. Set ke false untuk mematikan.
+- ENABLE_DEPOSIT_SUCCESS_NOTIFY tetap mengatur notifikasi deposit berhasil.
+- WEBSITE_URL opsional untuk tombol website Telegram.
+
+Catatan:
+- Notifikasi PENDING dikirim setelah provider berhasil membuat deposit dan data deposit tersimpan.
+- Notifikasi BERHASIL hanya dikirim setelah provider mengembalikan status success dan saldo dikreditkan.
+- Google verification meta tag sudah ditambahkan pada index.html.

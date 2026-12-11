@@ -1,9 +1,0 @@
-/* Auth form: clean fields without decorative person, email, or lock icons. */
-html body #auth .auth-main input:not([type="checkbox"]){
-  padding-left:16px!important;
-  background-image:none!important;
-  background-repeat:initial!important;
-  background-position:initial!important;
-  background-size:initial!important;
-}
-html body #auth .auth-main .pass-wrap input{padding-right:48px!important;}

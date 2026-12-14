@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tes API · Warung OTP</title>
+<style>
+  :root { --bg:#f4f6fa; --card:#fff; --soft:#f6f8fb; --line:#e2e6ee; --text:#1b2330; --muted:#6b7587; --accent:#2563eb; --ok:#16a34a; --bad:#dc2626; --code:#0f172a; --codetx:#e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1220; --card:#111b2e; --soft:#162033; --line:#27344d; --text:#e5eaf3; --muted:#8a96ad; --accent:#60a5fa; --code:#080e1a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  .wrap { max-width:760px; margin:0 auto; padding:16px 16px 60px; }
+  h1 { margin:4px 0 2px; font-size:22px; }
+  h2 { margin:0 0 10px; font-size:16px; }
+  .muted { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:12px 0; }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  input, select { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; background:var(--soft); color:var(--text); font-size:14px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  button { padding:10px 14px; border:0; border-radius:10px; background:var(--accent); color:#fff; font-weight:600; cursor:pointer; font-size:14px; }
+  button.ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  button.red { background:var(--bad); }
+  button[disabled] { opacity:.45; cursor:not-allowed; }
+  .info { background:var(--soft); border-radius:8px; padding:10px; font-size:13px; margin-top:10px; line-height:1.6; word-break:break-all; }
+  .info b { color:var(--text); }
+  img.qr { display:block; margin:10px auto; width:240px; height:240px; background:#fff; border-radius:8px; }
+  .entry { border:1px solid var(--line); border-radius:10px; margin:8px 0; overflow:hidden; background:var(--card); }
+  .entry .h { display:flex; justify-content:space-between; gap:8px; padding:8px 10px; font-size:13px; font-weight:600; background:var(--soft); }
+  .entry .h .s200 { color:var(--ok); } .entry .h .sbad { color:var(--bad); }
+  .entry pre { margin:0; padding:10px; background:var(--code); color:var(--codetx); font-size:12px; overflow-x:auto; white-space:pre-wrap; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tes API Warung OTP</h1>
+  <p class="muted">Halaman ini memanggil API asli kamu. <b>Order dan deposit memakai saldo sungguhan</b>. Untuk tes, pilih layanan dengan harga termurah dan deposit nominal kecil.</p>
+
+  <div class="card">
+    <h2>1. API Key</h2>
+    <label for="key">Tempel API key kamu (<code>wot_...</code>)</label>
+    <input id="key" type="password" placeholder="wot_xxxxxxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+    <div class="row">
+      <button id="b-balance">Cek saldo</button>
+      <button id="b-services" class="ghost">Daftar layanan</button>
+    </div>
+    <div class="info" id="i-balance" hidden></div>
+  </div>
+
+  <div class="card">
+    <h2>2. Order nomor &amp; ambil OTP</h2>
+    <label for="svc">ID layanan</label>
+    <input id="svc" value="whatsapp">
+    <div class="row"><button id="b-countries">Muat negara &amp; harga</button></div>
+    <label for="offer">Pilih negara / harga</label>
+    <select id="offer" disabled><option>(klik "Muat negara &amp; harga" dulu)</option></select>
+    <div class="row"><button id="b-order" disabled>Beli nomor</button></div>
+    <div class="info" id="i-order" hidden></div>
+    <div class="row">
+      <button id="b-otp" class="ghost" disabled>Cek OTP sekarang</button>
+      <button id="b-auto" class="ghost" disabled>Cek otomatis tiap 5 detik</button>
+      <button id="b-cancel" class="red" disabled>Batalkan order</button>
+    </div>
+    <p class="muted">Pembatalan manual baru bisa setelah 5 menit. Kalau OTP tidak masuk sampai kedaluwarsa, order dibatalkan dan saldo dikembalikan otomatis.</p>
+  </div>
+
+  <div class="card">
+    <h2>3. Deposit QRIS</h2>
+    <label for="amt">Nominal (minimal Rp1.500)</label>
+    <input id="amt" type="number" min="1500" value="2000">
+    <div class="row"><button id="b-dep">Buat deposit</button></div>
+    <div class="info" id="i-dep" hidden></div>
+    <img class="qr" id="qr" alt="QRIS" hidden>
+    <div class="row">
+      <button id="b-depstat" class="ghost" disabled>Cek status deposit</button>
+      <button id="b-depauto" class="ghost" disabled>Cek otomatis tiap 5 detik</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Hasil (respons asli dari API)</h2>
+    <div class="row" style="margin-top:0"><button class="ghost" id="b-clear">Bersihkan</button></div>
+    <div id="log"><p class="muted">Belum ada request.</p></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const BASE = location.origin + '/api/v1';
+  const rp = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
+  let order = null, dep = null, offers = [], pollO = null, pollD = null;
+
+  const key = () => $('#key').value.trim();
+  const saved = sessionStorage.getItem('wotp_test_key'); if (saved) $('#key').value = saved;
+  $('#key').addEventListener('input', () => sessionStorage.setItem('wotp_test_key', key()));
+
+  function log(title, status, data, ms) {
+    const box = $('#log');
+    if (box.firstElementChild && box.firstElementChild.tagName === 'P') box.replaceChildren();
+    const e = document.createElement('div'); e.className = 'entry';
+    const h = document.createElement('div'); h.className = 'h';
+    const l = document.createElement('span'); l.textContent = title;
+    const r = document.createElement('span'); r.className = status >= 200 && status < 300 ? 's200' : 'sbad'; r.textContent = 'HTTP ' + status + ' · ' + ms + ' ms';
+    h.append(l, r);
+    const p = document.createElement('pre'); p.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+    e.append(h, p); box.prepend(e);
+  }
+
+  async function api(title, method, path, body) {
+    if (!/^wot_[a-f0-9]{48}$/.test(key())) { alert('API key belum diisi atau formatnya salah. Harus diawali wot_ lalu 48 karakter.'); return null; }
+    const t0 = performance.now();
+    try {
+      const res = await fetch(BASE + path, { method, headers: Object.assign({ 'X-API-Key': key() }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined });
+      const text = await res.text(); let j; try { j = JSON.parse(text); } catch (e) { j = text.slice(0, 300); }
+      log(title + '  ' + method + ' ' + path, res.status, j, Math.round(performance.now() - t0));
+      return { status: res.status, j };
+    } catch (e) {
+      log(title, 0, 'Gagal terhubung: ' + e.message, Math.round(performance.now() - t0));
+      return null;
+    }
+  }
+
+  function showInfo(el, rows) {
+    el.hidden = false; el.replaceChildren();
+    rows.forEach(([k, v]) => { const d = document.createElement('div'); const b = document.createElement('b'); b.textContent = k + ': '; d.append(b, document.createTextNode(v == null ? '-' : String(v))); el.append(d); });
+  }
+
+  // ---- 1. saldo & layanan
+  $('#b-balance').onclick = async () => {
+    const r = await api('Cek saldo', 'GET', '/balance');
+    if (r && r.j && r.j.ok) showInfo($('#i-balance'), [['Saldo', rp(r.j.balance)]]);
+  };
+  $('#b-services').onclick = () => api('Daftar layanan', 'GET', '/services');
+
+  // ---- 2. order
+  $('#b-countries').onclick = async () => {
+    const sid = $('#svc').value.trim(); if (!sid) return;
+    const r = await api('Negara & harga', 'GET', '/countries?serviceId=' + encodeURIComponent(sid));
+    if (!(r && r.j && r.j.ok && Array.isArray(r.j.data))) return;
+    offers = [];
+    r.j.data.forEach((c) => (c.pricelist || []).forEach((o) => offers.push({ c, o })));
+    offers.sort((a, b) => a.o.price - b.o.price);
+    const sel = $('#offer'); sel.replaceChildren();
+    offers.forEach((x, i) => {
+      const op = document.createElement('option'); op.value = String(i);
+      const ok = x.o.available && x.o.stock > 0;
+      op.textContent = x.c.name + ' · ' + (x.o.label || x.o.offerId) + ' · ' + rp(x.o.price) + ' · stok ' + x.o.stock + (ok ? '' : ' (habis)');
+      op.disabled = !ok; sel.append(op);
+    });
+    const first = offers.findIndex((x) => x.o.available && x.o.stock > 0);
+    sel.disabled = first < 0; if (first >= 0) sel.value = String(first);
+    $('#b-order').disabled = first < 0;
+    if (first < 0) alert('Tidak ada stok untuk layanan ini.');
+  };
+
+  $('#b-order').onclick = async () => {
+    const x = offers[Number($('#offer').value)]; if (!x) return;
+    if (!confirm('Ini akan memotong saldo ' + rp(x.o.price) + ' untuk ' + x.c.name + '. Lanjut?')) return;
+    const r = await api('Beli nomor', 'POST', '/order', { serviceId: $('#svc').value.trim(), offerId: x.o.offerId });
+    if (r && r.j && r.j.ok) {
+      order = r.j.order; renderOrder(); stopPoll('o');
+      ['#b-otp', '#b-auto', '#b-cancel'].forEach((s) => ($(s).disabled = false));
+    }
+  };
+
+  function renderOrder() {
+    if (!order) return;
+    showInfo($('#i-order'), [['Order ID', order.id], ['Nomor', order.phone], ['Negara', order.country], ['Harga', rp(order.price)], ['Status', order.status], ['Kode OTP', order.otpCode || '(belum masuk)'], ['Kedaluwarsa', order.expiredAt ? new Date(order.expiredAt).toLocaleTimeString('id-ID') : '-']]);
+  }
+
+  async function checkOtp() {
+    if (!order) return null;
+    const r = await api('Cek OTP', 'GET', '/order/' + order.id);
+    if (r && r.j && r.j.ok) {
+      order = r.j.order; renderOrder();
+      if (['received', 'cancelled', 'expired'].includes(order.status)) stopPoll('o');
+    } else if (r && r.status >= 400) stopPoll('o');
+    return r;
+  }
+  $('#b-otp').onclick = checkOtp;
+  $('#b-auto').onclick = () => { if (pollO) return stopPoll('o'); $('#b-auto').textContent = 'Berhenti cek otomatis'; checkOtp(); pollO = setInterval(checkOtp, 5000); };
+  $('#b-cancel').onclick = async () => {
+    if (!order || !confirm('Batalkan order ini?')) return;
+    const r = await api('Batalkan order', 'POST', '/order/' + order.id + '/cancel');
+    if (r && r.j && r.j.ok) { order = r.j.order; renderOrder(); stopPoll('o'); }
+  };
+
+  // ---- 3. deposit
+  $('#b-dep').onclick = async () => {
+    const amount = Math.floor(Number($('#amt').value));
+    if (!amount || amount < 1500) return alert('Minimal Rp1.500.');
+    if (!confirm('Buat tagihan deposit ' + rp(amount) + '? (Saldo baru masuk kalau kamu benar-benar membayar QRIS-nya.)')) return;
+    const r = await api('Buat deposit', 'POST', '/deposit', { amount });
+    if (r && r.j && r.j.ok) {
+      dep = r.j.deposit; renderDep(); stopPoll('d');
+      $('#b-depstat').disabled = false; $('#b-depauto').disabled = false;
+      loadQr();
+    }
+  };
+  function renderDep() {
+    showInfo($('#i-dep'), [['Deposit ID', dep.id], ['Bayar tepat', rp(dep.total)], ['Saldo masuk', rp(dep.amount)], ['Biaya admin', rp(dep.fee)], ['Status', dep.status], ['Sudah dikredit', dep.credited ? 'ya' : 'belum'], ['Kedaluwarsa', dep.expiredAt ? new Date(dep.expiredAt).toLocaleTimeString('id-ID') : '-']]);
+  }
+  async function loadQr() {
+    try {
+      const res = await fetch(BASE + '/deposit/' + dep.id + '/qr', { headers: { 'X-API-Key': key() } });
+      const t0 = performance.now();
+      if (!res.ok) { log('Gambar QR', res.status, 'QR tidak tersedia', 0); return; }
+      const url = URL.createObjectURL(await res.blob());
+      const img = $('#qr'); img.src = url; img.hidden = false;
+      log('Gambar QR  GET /deposit/' + dep.id + '/qr', res.status, '(gambar PNG tampil di bagian Deposit)', Math.round(performance.now() - t0));
+    } catch (e) { log('Gambar QR', 0, 'Gagal: ' + e.message, 0); }
+  }
+  async function checkDep() {
+    if (!dep) return null;
+    const r = await api('Cek deposit', 'GET', '/deposit/' + dep.id);
+    if (r && r.j && r.j.ok) {
+      dep = r.j.deposit; renderDep();
+      if (dep.status !== 'pending') { stopPoll('d'); if (dep.status === 'success') { const b = $('#i-balance'); showInfo(b, [['Saldo', rp(r.j.balance)]]); } }
+    } else if (r && r.status >= 400) stopPoll('d');
+    return r;
+  }
+  $('#b-depstat').onclick = checkDep;
+  $('#b-depauto').onclick = () => { if (pollD) return stopPoll('d'); $('#b-depauto').textContent = 'Berhenti cek otomatis'; checkDep(); pollD = setInterval(checkDep, 5000); };
+
+  function stopPoll(w) {
+    if (w === 'o') { clearInterval(pollO); pollO = null; $('#b-auto').textContent = 'Cek otomatis tiap 5 detik'; }
+    else { clearInterval(pollD); pollD = null; $('#b-depauto').textContent = 'Cek otomatis tiap 5 detik'; }
+  }
+
+  $('#b-clear').onclick = () => { $('#log').replaceChildren(Object.assign(document.createElement('p'), { className: 'muted', textContent: 'Belum ada request.' })); };
+})();
+</script>
+</body>
+</html>

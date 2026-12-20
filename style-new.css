@@ -1,0 +1,116 @@
+/* ===== Warung OTP — tampilan baru: login, logo aplikasi, kartu order & OTP ===== */
+/* Login */
+#auth.auth-screen{background:radial-gradient(900px 500px at 15% 0%,#dbeafe 0%,transparent 60%),radial-gradient(800px 500px at 100% 100%,#e0f2fe 0%,transparent 55%),#f5f8ff!important}
+#auth .auth-card{width:min(100%,880px)!important;grid-template-columns:1fr 1.05fr!important;padding:0!important;overflow:hidden;border-radius:26px!important;box-shadow:0 30px 80px rgba(23,97,216,.16)!important}
+#auth .auth-aside{background:linear-gradient(155deg,#0f4fc0,#2d86f0 70%,#5bb0ff)!important}
+#auth .auth-main{padding:40px 38px!important}
+#auth .auth-main h2{font-size:28px!important;margin:10px 0 4px!important}
+#auth .auth-card input{height:48px;padding:0 14px!important;border-radius:12px!important;font-size:14px!important;transition:.18s}
+#auth .auth-card input:focus{border-color:#2f7ff0!important;box-shadow:0 0 0 4px rgba(47,127,240,.14)!important;background:#fff!important}
+#auth .auth-card form label{font-weight:600;font-size:12px;margin:16px 0 7px}
+#auth #authSubmit{height:50px;border-radius:13px;font-size:14px;background:linear-gradient(110deg,#1459bd,#2f86f0);box-shadow:0 10px 26px rgba(23,97,216,.28);margin-top:24px}
+#auth #authSubmit:disabled{opacity:.6}
+.pass-wrap{position:relative}.pass-wrap input{padding-right:48px!important}
+.pass-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:transparent;border-radius:10px;cursor:pointer;font-size:16px;opacity:.55}.pass-eye:hover{opacity:1;background:#eef4fd}
+#auth .auth-switch{margin-top:22px;font-size:12px}
+#auth .demo-note{color:#8b9bb2!important;font-size:11px}
+@media(max-width:760px){#auth .auth-card{grid-template-columns:1fr!important;max-width:430px}#auth .auth-main{padding:30px 22px!important}}
+/* Logo aplikasi */
+.service-logo{display:grid;place-items:center;overflow:hidden}
+.service-logo img,.summary-app #summaryAppIcon img,.ol-logo img{width:70%;height:70%;object-fit:contain}
+.logo-fb{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;font:700 14px var(--display);color:#fff;background:linear-gradient(135deg,hsl(var(--h),70%,52%),hsl(calc(var(--h) + 30),70%,42%))}
+/* Kartu pesanan */
+.order-live-card{border:1px solid #e1eaf6;border-radius:18px;background:#fff;padding:16px;margin-bottom:14px;box-shadow:0 6px 22px rgba(23,97,216,.06);border-left:4px solid #f59e0b}
+.order-live-card.st-received{border-left-color:#16a34a}.order-live-card.st-cancelled,.order-live-card.st-expired{border-left-color:#dc2626;opacity:.9}
+.order-live-top{display:flex;align-items:center;gap:12px}
+.ol-logo{flex:0 0 46px;width:46px;height:46px;border-radius:13px;background:#f3f7fd;border:1px solid #e3ebf7;display:grid;place-items:center;overflow:hidden}
+.ol-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.order-live-number{font:700 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;overflow-wrap:anywhere}
+.copy-mini{align-self:flex-start;border:0;background:none;color:#1761d8;font-size:11px;padding:0;cursor:pointer}
+.order-live-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:#7b91aa;margin:12px 0}
+.order-live-meta b{color:#17345c}
+.otp-result{background:linear-gradient(135deg,#ecfdf3,#f0fdf9);border:1px solid #bbf7d0;border-radius:14px;padding:14px 16px;text-align:center}
+.otp-result small{font-size:10px;letter-spacing:.16em;color:#15803d;font-weight:700}
+.otp-result>div{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.otp-result strong{font:800 34px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;color:#14532d}
+.otp-result p{margin:10px 0 0;font-size:11px;color:#4b6b58;overflow-wrap:anywhere}
+.otp-wait{display:flex;align-items:center;gap:12px;background:#fffbeb;border:1px dashed #fcd34d;border-radius:14px;padding:13px 14px}
+.otp-wait.ended{background:#fef2f2;border-color:#fecaca}
+.otp-wait b{font-size:12px;display:block}.otp-wait small{font-size:11px;color:#8a6d1d}.otp-wait.ended small{color:#a14b4b}
+.otp-wait>div{flex:1}
+.wait-dot{width:10px;height:10px;border-radius:50%;background:#f59e0b;animation:pulseDot 1.2s infinite}
+@keyframes pulseDot{0%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}100%{box-shadow:0 0 0 12px rgba(245,158,11,0)}}
+.cd-pill{font:700 13px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #fcd34d;color:#b45309;border-radius:20px;padding:5px 11px}
+.order-live-actions{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cancel-countdown{font-size:11px;color:#8aa0ba}
+@media(max-width:560px){.otp-result strong{font-size:28px}.order-live-number{font-size:16px}}
+
+/* ===== Popup kanal resmi ===== */
+.info-pop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:20px;background:rgba(15,30,60,.45);backdrop-filter:blur(4px)}
+.info-pop.hidden{display:none}
+.info-pop-card{width:min(100%,380px);background:#fff;border-radius:22px;padding:22px 22px 18px;box-shadow:0 30px 80px rgba(15,40,90,.3);border-top:5px solid #2f7ff0;animation:ipIn .22s ease-out}
+@keyframes ipIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.info-pop-top{display:flex;align-items:center;justify-content:space-between}
+.info-pop-tag{font-size:10px;font-weight:700;letter-spacing:.16em;color:#2f7ff0;background:#eaf2ff;padding:4px 10px;border-radius:20px}
+.info-pop-x{border:0;background:#f1f5fb;width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;color:#51688a;cursor:pointer}
+.info-pop-card h3{margin:14px 0 6px;font-size:19px;color:#14284b}
+.info-pop-card p{margin:0 0 14px;font-size:13px;line-height:1.5;color:#5b7090}
+.info-pop-links{display:grid;gap:9px}
+.ip-btn{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:14px;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s}
+.ip-btn b{font-size:14px}.ip-btn small{font-size:11px;opacity:.85}
+.ip-btn:hover{transform:translateY(-1px)}
+.ip-tg{background:linear-gradient(135deg,#2f7ff0,#1459bd);box-shadow:0 6px 16px rgba(23,97,216,.28)}
+.ip-wa{background:linear-gradient(135deg,#25d366,#128c4a);box-shadow:0 6px 16px rgba(37,211,102,.3)}
+.info-pop-warn{margin-top:14px;padding:10px 12px;border-radius:12px;background:#fff7e6;border:1px solid #fde3a7;font-size:11.5px;line-height:1.5;color:#7a5a12}
+.info-pop-skip{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:12px;color:#5b7090;cursor:pointer}
+.info-pop-ok{width:100%;margin-top:8px;height:44px;border:0;border-radius:12px;background:#eef4fd;color:#1459bd;font-weight:700;font-size:14px;cursor:pointer}
+.info-pop-ok:hover{background:#e0ecfd}
+
+/* ===== Bendera negara (gambar) ===== */
+.flagimg{display:inline-block;width:28px;height:20px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-4px}
+.flagimg.flag-fb{width:auto;height:auto;box-shadow:none;font-size:20px;line-height:1}
+.country-head .flag{width:34px;display:grid;place-items:center}
+.order-live-kicker .flagimg{width:18px;height:13px;vertical-align:-2px;margin:0 2px}
+#summaryCountry .flagimg{width:20px;height:14px;vertical-align:-2px}
+
+/* ===== Favorit & animasi ===== */
+.fav-star{position:absolute;top:4px;right:6px;font-size:15px;line-height:1;color:#cbd5e1;cursor:pointer;padding:2px;transition:.15s}
+.fav-star:hover{color:#f59e0b;transform:scale(1.2)}.fav-star.on{color:#f59e0b}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.service-card,.country-item,.order-live-card,.metric-card,.panel{animation:fadeUp .32s ease both}
+.country-item{transition:box-shadow .16s,transform .16s}.country-item:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.08)}
+.copyable{cursor:pointer;transition:opacity .15s}.copyable:hover{opacity:.7}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.skel-box,.skel-line{background:linear-gradient(90deg,#eef2f8 0,#f8fafd 40%,#eef2f8 80%);background-size:400px 100%;animation:shimmer 1.2s infinite linear;border-radius:10px}
+.service-card.skel{pointer-events:none}.skel-box{display:block;width:42px;height:42px;border-radius:12px}
+.skel-line{display:block;width:60%;height:10px}
+.country-item.skel-row{display:flex;align-items:center;gap:12px;padding:14px;pointer-events:none}.country-item.skel-row .skel-box{width:34px;height:24px;border-radius:4px}.country-item.skel-row .skel-line{flex:1;max-width:220px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Statistik landing ===== */
+.live-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:22px auto 0;padding:0 18px}
+.live-stats.hidden{display:none}
+.live-stats>div{text-align:center;padding:18px 10px;border-radius:18px;background:#fff;border:1px solid #e2eaf5;box-shadow:0 8px 24px rgba(23,97,216,.07)}
+.live-stats strong{display:block;font-size:26px;font-weight:800;background:linear-gradient(110deg,#1459bd,#2f86f0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.live-stats small{font-size:12px;color:#6b819e}
+@media(max-width:560px){.live-stats{gap:8px;padding:0 12px}.live-stats strong{font-size:20px}.live-stats small{font-size:10.5px}}
+
+/* ===== Pengaturan suara ===== */
+.pref-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:16px 0;padding:14px 16px;border:1px solid #e2eaf5;border-radius:14px;cursor:pointer}
+.pref-row b{display:block;font-size:13px}.pref-row small{font-size:11px;color:#7b91aa}
+.pref-row input{width:20px;height:20px;accent-color:#2f7ff0}
+
+/* ===== Mode gelap ===== */
+.theme-btn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid #dbe5f3;background:#fff;box-shadow:0 8px 22px rgba(15,40,90,.18);font-size:19px;cursor:pointer}
+html[data-theme=dark]{filter:invert(.92) hue-rotate(180deg);background:#fff}
+html[data-theme=dark] .flagimg:not(.flag-fb),html[data-theme=dark] .theme-btn,html[data-theme=dark] img[src*="assets/"],html[data-theme=dark] img[src*="image/"]{filter:invert(1) hue-rotate(180deg) brightness(1.087)}
+html[data-theme=dark] .flag-fb,html[data-theme=dark] .brandmark{filter:invert(1) hue-rotate(180deg) brightness(1.087)}
+
+/* ===== Rapi di HP ===== */
+@media(max-width:560px){
+  .theme-btn{width:40px;height:40px;font-size:17px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  .country-head{padding:12px 10px}.offer-row{gap:8px}
+  .info-pop-card{padding:18px 16px 14px}
+  .order-live-number{font-size:15px}
+  html,body{overflow-x:hidden}
+}

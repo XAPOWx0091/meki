@@ -1,0 +1,22 @@
+WARUNG OTP - versi lengkap (Cloudflare Worker + KV + AscnOTP)
+
+Yang sudah jalan: daftar, login, saldo, order nomor, pesanan aktif + OTP,
+batalkan/refund, riwayat, deposit QRIS (saldo otomatis bertambah).
+
+Pasang: upload file di folder ini ke repo GitHub (Add file > Upload files).
+File yang wajib: worker.js, app.js, index.html, style.css, wrangler.toml, .assetsignore
+Variables di Cloudflare: lihat .env.example (JWT_SECRET dan ASCNOTP_API_KEY wajib).
+Jangan pernah menaruh API key di file mana pun.
+
+
+DEPOSIT QRIS
+- Batas waktu pembayaran deposit adalah maksimal 18 menit sejak tagihan dibuat.
+- Setelah 18 menit, status deposit otomatis menjadi kedaluwarsa saat status diperiksa.
+
+
+UPDATE GCCC
+- Dashboard menggunakan latar putih polos dan ilustrasi merpati.
+- Menu bantuan tersedia melalui Telegram pribadi @AmbatukamCrot99, channel @FaxzzChanel, dan WhatsApp 6283183849128.
+- Order nomor: pilih aplikasi, negara, jumlah minimal 5 (maksimal 20 per batch), dan harga. Batch membuat order satu per satu; bila provider gagal di tengah proses, sebagian order mungkin sudah berhasil dibuat.
+- Pembatalan manual tersedia setelah 5 menit. Sistem mencoba pembatalan otomatis setelah 15 menit saat pesanan diperiksa. Keberhasilan pembatalan/refund tetap bergantung pada provider.
+- Deposit QRIS memiliki batas waktu 18 menit.

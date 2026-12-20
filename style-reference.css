@@ -1,0 +1,138 @@
+/* WARUNG OTP — implementation of the supplied UI reference screens */
+:root{--ref-blue:#2458e8;--ref-blue2:#397df5;--ref-navy:#0d1d50;--ref-ink:#101d43;--ref-muted:#8091b1;--ref-line:#e1e9f8;--ref-bg:#f2f5fd}
+html,body{background:var(--ref-bg);color:var(--ref-ink);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+/* Login / registration: desktop split-screen reference */
+@media(min-width:821px){
+ html body #auth.auth-screen{display:block!important;min-height:100vh;height:100vh;padding:0!important;background:#f5f7fc!important;overflow:hidden}
+ html body #auth .back{display:none!important}
+ html body #auth .auth-card{display:grid!important;grid-template-columns:56% 44%!important;grid-template-rows:1fr;width:100%!important;max-width:none!important;height:100vh;min-height:680px;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#f5f7fc!important;box-shadow:none!important}
+ html body #auth .auth-hero{display:none!important}
+ html body #auth .auth-aside{grid-column:1;grid-row:1;min-width:0;padding:58px clamp(38px,5vw,90px)!important;justify-content:flex-start!important;background:linear-gradient(145deg,#2864f4 0%,#214fd1 54%,#10245e 100%)!important;position:relative}
+ html body #auth .auth-aside:before{content:"";position:absolute;width:390px;height:390px;left:-180px;bottom:-185px;border-radius:50%;background:#58a9ff30;box-shadow:0 0 0 75px #ffffff08}
+ html body #auth .auth-aside:after{content:"";position:absolute;width:390px;height:390px;right:-180px;top:-185px;border-radius:50%;background:#ffffff0c;box-shadow:0 0 0 70px #ffffff08}
+ html body #auth .auth-aside .aside-badge{align-self:flex-start;border:0!important;background:transparent!important;font-size:0!important;padding:0!important;margin-bottom:70px;z-index:2}
+ html body #auth .auth-aside .aside-badge:before{content:"WARUNG OTP";font-size:25px;font-weight:800;letter-spacing:.4px;color:white}
+ html body #auth .auth-aside h3{position:relative;z-index:2;font-family:'Sora',sans-serif;font-size:clamp(34px,4vw,56px)!important;line-height:1.15!important;letter-spacing:-1.8px!important;max-width:700px;margin:18px 0 20px!important}
+ html body #auth .auth-aside ul{position:relative;z-index:2;gap:22px!important;font-size:15px!important;margin-top:20px!important}
+ html body #auth .auth-aside li:before{width:30px;height:30px;font-size:14px}
+ html body #auth .auth-pigeon{position:absolute;right:7%;bottom:7%;z-index:2;opacity:.9}
+ html body #auth .auth-pigeon img{width:190px!important;height:190px;object-fit:contain;background:#ffffff12!important;border:1px solid #ffffff30;border-radius:34px;padding:20px!important}
+ html body #auth .auth-main{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:50px clamp(34px,6vw,100px)!important;background:#f5f7fc!important}
+ html body #auth .auth-main .brand.centered,html body #auth .auth-main .eyebrow{display:none!important}
+ html body #auth .auth-main h2{text-align:left!important;font-family:'Sora',sans-serif!important;font-size:30px!important;letter-spacing:-1px!important;margin:0 0 5px!important;color:#101d43!important}
+ html body #auth .auth-main #authSub{text-align:left!important;font-size:14px!important;color:#8291ad!important;margin:0 0 28px!important}
+ html body #auth .auth-main form{width:100%;max-width:520px}
+ html body #auth .auth-main label{font-size:13px!important;margin:17px 0 8px!important}
+ html body #auth .auth-main input:not([type=checkbox]){height:58px!important;border-radius:18px!important;font-size:15px!important}
+ html body #auth .auth-main .pass-wrap{position:relative}
+ html body #auth .auth-main .pass-eye{height:42px;right:12px;top:8px}
+ html body #auth .auth-main .btn.primary.full{height:60px!important;border-radius:17px!important;margin-top:24px!important;font-size:16px!important}
+ html body #auth .auth-main .auth-switch{font-size:14px!important;margin-top:22px!important}
+ html body #auth .auth-main .auth-trust{display:flex!important;max-width:520px;margin-top:26px!important;padding-top:20px!important}
+ html body #auth .auth-main .demo-note{display:none!important}
+}
+/* Mobile login / registration: blue header and raised white form sheet */
+@media(max-width:820px){
+ html body #auth.auth-screen{background:#fff!important;padding:0!important;min-height:100svh!important;overflow-x:hidden}
+ html body #auth .back{display:none!important}
+ html body #auth .auth-card{min-height:100svh!important;background:#fff!important}
+ html body #auth .auth-hero{padding:48px 24px 68px!important;min-height:240px;background:linear-gradient(145deg,#2865f5 0%,#204ed2 55%,#10245e 100%)!important}
+ html body #auth .ah-brand img{width:52px;height:52px;border-radius:17px}
+ html body #auth .ah-brand b{font-family:'Sora',sans-serif;font-size:21px!important}
+ html body #auth .ah-tag{font-family:'Sora',sans-serif;font-size:27px!important;line-height:1.2!important;margin-top:22px!important;max-width:520px}
+ html body #auth .ah-sub{font-size:14px!important}
+ html body #auth .ah-chip{right:16px!important;top:50px!important}
+ html body #auth .auth-main{margin-top:-34px!important;border-radius:34px 34px 0 0!important;padding:27px 22px 36px!important;min-height:calc(100svh - 205px)!important;box-shadow:0 -14px 35px #10245e20!important}
+ html body #auth .auth-main h2{font-family:'Sora',sans-serif!important;font-size:25px!important;color:#101d43!important}
+ html body #auth .auth-main #authSub{font-size:14px!important;margin-bottom:18px!important}
+ html body #auth .auth-main label{font-size:13px!important;margin:15px 0 7px!important}
+ html body #auth input:not([type=checkbox]){height:56px!important;border-radius:17px!important;padding-left:48px!important;font-size:15px!important}
+ html body #auth .pass-wrap .pass-eye{height:40px;right:10px;top:8px}
+ html body #auth .btn.primary.full{height:60px!important;border-radius:18px!important;font-size:16px!important;margin-top:22px!important}
+ html body #auth .auth-switch{font-size:14px!important;margin-top:18px!important}
+ html body #auth .auth-trust{display:flex!important;gap:6px;padding-top:16px!important;margin-top:20px!important}
+ html body #auth .auth-trust span{font-size:10px!important;gap:4px!important}
+}
+/* Dashboard follows supplied Beranda / bottom-navigation layout */
+html body #dashboard.dash,html body #dashboard .dash-main{background:var(--ref-bg)!important}
+html body #dashboard .dash-header{display:none!important}
+html body #dashboard .dash-content{width:min(1120px,100%)!important;margin:0 auto!important;padding:22px clamp(16px,3.5vw,42px) 116px!important}
+html body #dashboard .announce{display:flex!important;width:calc(100% - 36px);max-width:1120px;margin:18px auto 22px!important;height:42px!important;min-height:42px;border-radius:30px!important;background:#fff!important;color:#344568!important;border:1px solid #e2e9f6!important;box-shadow:0 6px 18px #1b39700c!important;overflow:hidden}
+html body #dashboard .announce .announce-badge{background:#0e1e50!important;border-radius:22px!important;margin:4px!important;padding:0 14px!important;color:#fff!important}
+html body #dashboard .announce .announce-viewport{color:#435575!important}
+html body #dashboard .v6-hello{margin:0 0 20px!important;min-height:60px;gap:12px!important}
+html body #dashboard .v6-hello>img{width:56px!important;height:56px!important;border-radius:17px!important}
+html body #dashboard .v6-hello-copy{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+html body #dashboard .v6-hello small{font-size:13px!important;color:#8796b2!important}
+html body #dashboard .v6-hello b{font-family:'Sora',sans-serif;font-size:20px!important;color:#101d43!important}
+html body #dashboard .v6-home-bell{width:52px!important;height:52px!important;margin:0!important;border-radius:18px!important;flex:none}
+html body #dashboard .v6-bal{min-height:205px;border-radius:28px!important;padding:25px 26px!important;background:linear-gradient(120deg,#326cff 0%,#1d4ed8 52%,#0d1d50 100%)!important;box-shadow:0 18px 35px #1d4ed82c!important}
+html body #dashboard .v6-bal h2{font-family:'Sora',sans-serif;font-size:clamp(34px,5vw,48px)!important;margin:12px 0 18px!important}
+html body #dashboard .v6-bb button{height:58px!important;border-radius:17px!important;font-size:15px!important}
+html body #dashboard .v6-stats{gap:12px!important;margin:17px 0 20px!important}
+html body #dashboard .v6-stats div{border-radius:21px!important;padding:17px 16px!important;min-height:94px}
+html body #dashboard .v6-stats small{font-size:12px!important}
+html body #dashboard .v6-stats b{font-family:'Sora',sans-serif;font-size:27px!important}
+html body #dashboard .v6-quick{gap:12px!important;margin:18px 0 22px!important}
+html body #dashboard .v6-quick span{width:68px!important;height:68px!important;border-radius:22px!important}
+html body #dashboard .v6-quick button{font-size:13px!important;font-weight:700!important}
+html body #dashboard .v6-sec{margin:26px 0 13px!important}
+html body #dashboard .v6-sec b{font-family:'Sora',sans-serif;font-size:18px!important}
+html body #dashboard .v6-pop{gap:12px!important}
+html body #dashboard .v6-app{border-radius:22px!important;padding:15px 5px 12px!important;font-size:12px!important}
+html body #dashboard .v6-app .t{width:54px!important;height:54px!important;border-radius:18px!important}
+html body #dashboard .v6-steps{gap:12px!important}
+html body #dashboard .v6-steps div{border-radius:22px!important;padding:16px 14px!important}
+html body #dashboard .v6-steps b{font-size:14px!important}
+html body #dashboard .v6-steps small{font-size:12px!important}
+html body #dashboard .v6-help{border-radius:24px!important;padding:18px!important}
+/* Reference bottom bar: Beranda, Pesanan, central Order, Deposit, Profil */
+html body #dashboard .sidebar{position:fixed!important;z-index:60!important;left:50%!important;transform:translateX(-50%)!important;right:auto!important;top:auto!important;bottom:14px!important;width:min(680px,calc(100% - 28px))!important;height:82px!important;padding:6px 12px!important;border:1px solid #ffffff20!important;border-radius:30px!important;background:#0d1d50!important;box-shadow:0 18px 36px #0d1d5050!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;gap:4px!important}
+html body #dashboard .sidebar .side-item{display:flex!important;flex:1!important;min-width:0!important;height:66px!important;margin:0!important;padding:7px 2px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border:0!important;border-radius:17px!important;background:transparent!important;color:#94a8d6!important;font-size:10px!important}
+html body #dashboard .sidebar .side-item>span{display:grid!important;place-items:center!important;font-size:20px!important;color:inherit!important}
+html body #dashboard .sidebar .side-item svg{width:22px!important;height:22px!important;color:inherit!important}
+html body #dashboard .sidebar .side-item em{display:block!important;font-style:normal!important;font-size:10px!important;color:inherit!important}
+html body #dashboard .sidebar .side-item.active{color:#fff!important;background:transparent!important}
+html body #dashboard .sidebar .side-item.active>span,html body #dashboard .sidebar .side-item.active svg{color:#55dda0!important}
+html body #dashboard .sidebar .side-item[data-page="overview"]{order:1!important}
+html body #dashboard .sidebar .side-item[data-page="active"]{order:2!important}
+html body #dashboard .sidebar .side-item[data-page="order"]{order:3!important;flex:0 0 68px!important;width:68px!important;height:76px!important;margin-top:-28px!important;border:5px solid var(--ref-bg)!important;border-radius:24px!important;background:linear-gradient(145deg,#397df5,#1d4ed8)!important;box-shadow:0 12px 24px #1d4ed85c!important;color:#fff!important}
+html body #dashboard .sidebar .side-item[data-page="order"]>span,html body #dashboard .sidebar .side-item[data-page="order"] svg{color:#fff!important}
+html body #dashboard .sidebar .side-item[data-page="order"] em{display:none!important}
+html body #dashboard .sidebar .side-item[data-page="deposit"]{order:4!important}
+html body #dashboard .sidebar .side-item[data-page="profile"]{order:5!important}
+html body #dashboard .sidebar .side-item[data-page="history"],html body #dashboard .sidebar .side-item[data-page="deposits"]{display:none!important}
+html body #dashboard .sidebar .side-bottom,html body #dashboard .sidebar .side-brand{display:none!important}
+@media(max-width:820px){
+ html body #dashboard .dash-content{padding:15px 17px 116px!important}
+ html body #dashboard .announce{width:calc(100% - 28px);margin:12px auto 18px!important;height:40px!important}
+ html body #dashboard .v6-hello>img{width:54px!important;height:54px!important}
+ html body #dashboard .v6-hello b{font-size:19px!important}
+ html body #dashboard .v6-bal{padding:22px!important;min-height:190px}
+ html body #dashboard .v6-bal h2{font-size:clamp(32px,8vw,42px)!important}
+ html body #dashboard .v6-bb button{height:54px!important;font-size:13px!important}
+ html body #dashboard .v6-stats{gap:9px!important}
+ html body #dashboard .v6-stats div{padding:14px 12px!important;min-height:84px}
+ html body #dashboard .v6-stats small{font-size:11px!important}
+ html body #dashboard .v6-stats b{font-size:24px!important}
+ html body #dashboard .v6-quick{gap:7px!important}
+ html body #dashboard .v6-quick span{width:60px!important;height:60px!important;border-radius:20px!important}
+ html body #dashboard .v6-quick button{font-size:11px!important}
+ html body #dashboard .v6-pop{gap:8px!important}
+ html body #dashboard .v6-app{border-radius:19px!important;padding:12px 3px 10px!important;font-size:10.5px!important}
+ html body #dashboard .v6-app .t{width:48px!important;height:48px!important}
+ html body #dashboard .v6-steps{gap:8px!important}
+ html body #dashboard .v6-steps div{padding:12px 10px!important;border-radius:18px!important}
+ html body #dashboard .v6-steps b{font-size:12px!important}
+ html body #dashboard .v6-steps small{font-size:10px!important}
+ html body #dashboard .v6-help{padding:14px!important}
+ html body #dashboard .sidebar{bottom:12px!important;height:76px!important;width:calc(100% - 24px)!important}
+ html body #dashboard .sidebar .side-item{height:62px!important}
+ html body #dashboard .sidebar .side-item em{font-size:9px!important}
+ html body #dashboard .sidebar .side-item[data-page="order"]{flex-basis:64px!important;width:64px!important;height:72px!important}
+}
+@media(max-width:370px){
+ html body #dashboard .v6-stats div{padding:11px 8px!important}
+ html body #dashboard .v6-stats b{font-size:21px!important}
+ html body #dashboard .sidebar .side-item em{font-size:8px!important}
+}

@@ -545,19 +545,19 @@ async function handleApp(request, env, ctx, path, method, origin, forcedUser) {
     if (!sr.ok) return J({ message: sr.message || "Layanan Fayupedia tidak tersedia." }, 502);
     const it = sr.services.find(x => String(x.id) === serviceId);
     if (!it) return J({ message: "Layanan tidak ditemukan atau sudah tidak aktif. Muat ulang daftar layanan." }, 400);
-    if (qty < it.min || qty > it.max) return J({ message: "Jumlah harus " + it.min + " sampai " + it.max + "." }, 400);
-    const price = Math.max(1, Math.ceil((Number(it.rate) * qty / 1000) * (1 + (Number(env.SMM_MARKUP_PERCENT) || 0) / 100)));
-    const balance = await getBalance(env, user.id);
-    if (balance < price) return J({ message: "Saldo tidak cukup. Harga " + price.toLocaleString("id-ID") + ", saldo " + balance.toLocaleString("id-ID") + "." }, 402);
-    const afterSpend = await spendBalance(env, user.id, price);
-    if (afterSpend === null) return J({ message: "Saldo berubah. Muat ulang lalu coba lagi." }, 409);
-    const recId = "SMM" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
-    const rec = { id: recId, userId: user.id, username: user.username, serviceId, plat: it.category || "Sosmed", service: it.name, target, quantity: qty, price, providerRate: it.rate, status: "submitting", createdAt: new Date().toISOString(), providerOrderId: null, refunded: false };
-    await kvPutJson(env, "smm:" + recId, rec);
-    await pushIndex(env, "smms:" + user.id, recId, 100);
-    let placed; try { placed = await fayuRequest(env, "/api/order", { service: serviceId, target, link: target, quantity: qty }); } catch (e) { placed = null; rec.status = "provider_unknown"; rec.error = String(e.message || "Koneksi Fayupedia gagal; status order belum dapat dipastikan.").slice(0, 240); await kvPutJson(env, "smm:" + recId, rec); return J({ message: rec.error + " Saldo ditahan sementara agar tidak terjadi order ganda.", order: smmPublic(rec), balance: await getBalance(env, user.id) }, 202); }
-    const providerId = placed && (placed.order || placed.order_id || placed.id || (placed.data && (placed.data.order || placed.data.order_id || placed.data.id)) || (Array.isArray(placed.data) && placed.data[0] && (placed.data[0].order || placed.data[0].order_id || placed.data[0].id)));
-    if (placed && (placed.success === false || placed.status === "error" || placed.error)) {
+    if (qty < 10 || qty > it.max) return J({ message: "Jumlah minimal 10 dan maksimal " + it.max + "." }, 400);
+const price = Math.max(1, Math.ceil((Number(it.rate) * qty / 1000) * (1 + (Number(env.SMM_MARKUP_PERCENT) || 0) / 100)));
+const balance = await getBalance(env, user.id);
+if (balance < price) return J({ message: "Saldo tidak cukup. Harga " + price.toLocaleString("id-ID") + ", saldo " + balance.toLocaleString("id-ID") + "." }, 402);
+const afterSpend = await spendBalance(env, user.id, price);
+if (afterSpend === null) return J({ message: "Saldo berubah. Muat ulang lalu coba lagi." }, 409);
+const recId = "SMM" + crypto.randomUUID().replace(/-/g, "").slice(0, 12).toUpperCase();
+const rec = { id: recId, userId: user.id, username: user.username, serviceId, plat: it.category || "Sosmed", service: it.name, target, quantity: qty, price, providerRate: it.rate, status: "submitting", createdAt: new Date().toISOString(), providerOrderId: null, refunded: false };
+await kvPutJson(env, "smm:" + recId, rec);
+await pushIndex(env, "smms:" + user.id, recId, 100);
+let placed; try { placed = await fayuRequest(env, "/api/order", { service: serviceId, target, link: target, quantity: qty }); } catch (e) { placed = null; rec.status = "provider_unknown"; rec.error = String(e.message || "Koneksi Fayupedia gagal; status order belum dapat dipastikan.").slice(0, 240); await kvPutJson(env, "smm:" + recId, rec); return J({ message: rec.error + " Saldo ditahan sementara agar tidak terjadi order ganda.", order: smmPublic(rec), balance: await getBalance(env, user.id) }, 202); }
+const providerId = placed && (placed.order || placed.order_id || placed.id || (placed.data && (placed.data.order || placed.data.order_id || placed.data.id)) || (Array.isArray(placed.data) && placed.data[0] && (placed.data[0].order || placed.data[0].order_id || placed.data[0].id)));
+if (placed && (placed.success === false || placed.status === "error" || placed.error)) {
       rec.status = "failed"; rec.error = String(placed.message || placed.error || "Provider menolak order").slice(0, 240); rec.refunded = true;
       await addBalance(env, user.id, price); await kvPutJson(env, "smm:" + recId, rec);
       return J({ message: "Order Fayupedia gagal: " + rec.error + ". Saldo dikembalikan.", balance: await getBalance(env, user.id), refunded: true }, 400);

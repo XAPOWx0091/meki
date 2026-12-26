@@ -937,7 +937,7 @@ async function smmInit() {
   if (!smmRemoteLoaded) {
     try {
       const d = await api('/api/smm/services'); const rows = d.services || []; const grouped = {};
-      rows.forEach(x => { const cat = x.category || 'Lainnya'; if (!grouped[cat]) grouped[cat] = { slug: cat.toLowerCase(), hint: 'Masukkan link atau username target', items: [] }; grouped[cat].items.push({ id: x.id, name: x.name, note: x.note || 'Layanan Fayupedia', per1000: Math.ceil(Number(x.rate) * (1 + (Number(window.SMM_MARKUP_PERCENT) || 0) / 100)), min: x.min, max: x.max, eta: 'Sesuai provider' }); });
+      rows.forEach(x => { const cat = x.category || 'Lainnya'; if (!grouped[cat]) grouped[cat] = { slug: cat.toLowerCase(), hint: 'Masukkan link atau username target', items: [] }; grouped[cat].items.push({ id: x.id, name: x.name, note: x.note || 'Layanan Fayupedia', per1000: Math.ceil(Number(x.rate) * (1 + (Number(window.SMM_MARKUP_PERCENT) || 0) / 100)), min: 10, providerMin: x.min, max: x.max, eta: 'Sesuai provider' }); });
       if (!Object.keys(grouped).length) throw new Error('Daftar layanan Fayupedia kosong.');
       Object.keys(SMM_CATALOG).forEach(k => delete SMM_CATALOG[k]); Object.assign(SMM_CATALOG, grouped); smm.plat = Object.keys(SMM_CATALOG)[0]; smm.svc = 0; smmRemoteLoaded = true;
     } catch (e) { toast('Gagal memuat layanan Fayupedia: ' + e.message); }
@@ -951,8 +951,8 @@ function smmPickSvc(i) { smm.svc = i; smmRenderSvc(); smmCalc(); }
 function smmRenderSvc() {
   const c = SMM_CATALOG[smm.plat];
   document.getElementById('smmSvc').innerHTML = c.items.map((s, i) => `<div class="cB ${i === smm.svc ? 'sel' : ''}" onclick="smmPickSvc(${i})"><div class="cBr"><span class="ct"><b>${s.name}</b><small>${s.note} · ${s.eta}</small></span><span class="pz">${rupiah(s.per1000)}<i>/1000</i></span></div></div>`).join('');
-  document.getElementById('smmTarget').placeholder = c.hint; document.getElementById('smmHint').textContent = 'Min ' + c.items[smm.svc].min.toLocaleString('id-ID') + ' · Maks ' + c.items[smm.svc].max.toLocaleString('id-ID');
-  document.getElementById('smmChips').innerHTML = [100, 500, 1000, 5000, 10000].filter(n => n >= c.items[smm.svc].min && n <= c.items[smm.svc].max).map(n => `<button type="button" onclick="smmSetQty(${n})">${n.toLocaleString('id-ID')}</button>`).join('');
+  document.getElementById('smmTarget').placeholder = c.hint; document.getElementById('smmHint').textContent = 'Min 10 · Maks ' + c.items[smm.svc].max.toLocaleString('id-ID');
+  document.getElementById('smmChips').innerHTML = [10, 100, 500, 1000, 5000, 10000].filter(n => n >= 10 && n <= c.items[smm.svc].max).map(n => `<button type="button" onclick="smmSetQty(${n})">${n.toLocaleString('id-ID')}</button>`).join('');
 }
 function smmSetQty(n) { document.getElementById('smmQty').value = n.toLocaleString('id-ID'); smmCalc(); }
 function smmCalc() {
@@ -968,7 +968,7 @@ function smmValidate() {
   const s = smmSvc(), n = smmQty(), t = document.getElementById('smmTarget').value.trim();
   if (!t) return 'Isi target (username atau link) dulu.';
   if (!n) return 'Isi jumlahnya dulu.';
-  if (n < s.min) return 'Jumlah minimal ' + s.min.toLocaleString('id-ID') + '.';
+  if (n < 10) return 'Jumlah minimal 10.';
   if (n > s.max) return 'Jumlah maksimal ' + s.max.toLocaleString('id-ID') + '.';
   return '';
 }
